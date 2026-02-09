@@ -1,1 +1,45 @@
+PaintballUltra Overview
+=======================
 
+PaintballUltra is a full Paintball Arena overhaul for Rust Oxide/Carbon, featuring a tournament-ready UI, a state-machine game flow, and a configurable, performance-first gameplay engine. The plugin keeps default Rust movement (no physics changes) while providing a complete minigame loop.
+
+Dependencies
+------------
+- ImageLibrary (required for UI imagery)
+- ZoneManager (optional, used for arena boundaries)
+
+Game Flow
+---------
+1. **Lobby**: Players join via `/pb`, see the lobby dashboard, and click **Ready Up**.
+2. **Voting**: Three random arena cards appear; players click to vote.
+3. **Warmup**: Teams are assigned, loadouts are prepared, and players are staged.
+4. **Match**: Live gameplay with HUD, kill feed, and mode rules active.
+5. **PostGame**: Results, rewards, and stats display, then the flow returns to Lobby.
+
+Feature Highlights
+------------------
+- **Cyber-sport UI**: Lobby dashboard, class selector, map voting, shop, HUD team balance bars, and kill feed.
+- **Classes**: Rusher (SMG), Sniper (Bolt), Tank (Heavy Plate).
+- **Game Modes**:
+  - Team Deathmatch (TDM)
+  - Capture the Flag (CTF) with a physical lantern flag
+  - Free For All (FFA)
+  - One in the Chamber (1 HP, 1 bullet, kill grants ammo)
+- **Killstreaks**:
+  - 3 kills: UAV (DDraw enemy ping for 10s)
+  - 5 kills: Stim Shot (instant heal)
+  - 7 kills: Nuke (ends match)
+- **Progression**: PaintChips currency, shop unlocks, K/D, wins, accuracy stats.
+- **QOL**: Inventory snapshot/restore, no item durability loss in matches, optional health regen, spawn protection, and ammo refill management.
+- **Admin Tools**: Arena wand placement (hammer), optional ZoneManager boundary creation, and DDraw visualization.
+
+Admin Chat Commands
+-------------------
+All admin commands require the `paintballultra.admin` permission.
+
+- `/pbmode <tdm|ctf|ffa|chamber>`
+  - Sets the active match mode before the next round.
+- `/pbwand <arenaId> <arena|spawna|spawnb|basea|baseb>`
+  - Enables the placement wand; use a hammer to set corners/spawns/bases.
+- `/pbzones`
+  - Toggles DDraw visualization for arena corners, spawns, and bases.
