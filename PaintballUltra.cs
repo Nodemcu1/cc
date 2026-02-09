@@ -1091,7 +1091,7 @@ namespace Oxide.Plugins
                 container.Add(new CuiButton
                 {
                     Button = { Color = "0.1 1 0.6 0.8", Command = $"pb.vote {option.Id}" },
-                    RectTransform = { AnchorMin = $"{anchors[0]} {anchors[1]}", AnchorMax = $"{anchors[2]} {anchors[1]}" },
+                    RectTransform = { AnchorMin = $"{anchors[0]} {anchors[1]}", AnchorMax = $"{anchors[2]} {anchors[3]}" },
                     Text = { Text = option.DisplayName, FontSize = 14, Align = TextAnchor.LowerCenter, Color = "0 0 0 1" }
                 }, UiVoting);
             }
@@ -1156,7 +1156,7 @@ namespace Oxide.Plugins
             container.Add(new CuiButton
             {
                 Button = { Color = "0.1 1 0.6 0.8", Command = $"pb.classselect {className}" },
-                RectTransform = { AnchorMin = $"{parts[0]} {parts[1]}", AnchorMax = $"{parts[2]} {parts[1]}" },
+                RectTransform = { AnchorMin = $"{parts[0]} {parts[1]}", AnchorMax = $"{parts[2]} {parts[3]}" },
                 Text = { Text = className.ToUpperInvariant(), FontSize = 14, Align = TextAnchor.LowerCenter, Color = "0 0 0 1" }
             }, UiClass);
         }
